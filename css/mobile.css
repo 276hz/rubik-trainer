@@ -1,0 +1,240 @@
+/* ============================================================
+   RubikPRO v8 – mobile.css
+   Cross-device responsive overrides
+   Breakpoints: 1280 | 1024 | 768 | 480 | 360
+   ============================================================ */
+
+/* ── Large desktop (≥1280px) ────────────────────────────────── */
+@media (min-width: 1280px) {
+  :root { --sidebar-w: 290px; }
+  .content-grid { grid-template-columns: 1fr 400px; }
+  #main { padding: 20px 28px 32px; gap: 16px; }
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1600px) {
+  :root { --sidebar-w: 310px; }
+  .content-grid { grid-template-columns: 1fr 440px; }
+}
+
+/* ── Desktop hover polish (pointer: fine) ───────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  .alg-item:hover .alg-item-name { color: var(--text); }
+  .card:hover      { border-color: var(--border-bright); }
+  .cube-card:hover { border-color: rgba(0,245,195,0.18); }
+}
+
+/* ── Tablet landscape (≤1024px) ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .content-grid { grid-template-columns: 1fr 310px; }
+  #global-stats { display: none; }
+  .kbd-hints    { display: none; }
+}
+
+/* ── Tablet portrait / large phone (≤768px) ─────────────────── */
+@media (max-width: 768px) {
+  :root { --header-h: 50px; }
+
+  #app {
+    grid-template-areas: "header" "main";
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--header-h) 1fr;
+  }
+
+  /* Sidebar becomes a slide-in drawer */
+  #sidebar {
+    grid-area: unset;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(var(--sidebar-w), 88vw);
+    height: 100%;
+    height: 100dvh;
+    z-index: 300;
+    transform: translateX(-110%);
+    transition: transform 0.30s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 4px 0 28px rgba(0,0,0,.65);
+  }
+  #sidebar.open           { transform: translateX(0); }
+  #sidebar-overlay.show   { display: block; }
+  #btn-sidebar-toggle     { display: flex; }
+
+  /* Header adjustments */
+  #header { gap: 8px; padding: 0 10px; }
+  .logo   { font-size: 1.1rem; }
+  .mode-tabs { gap: 1px; }
+  .mode-tab  { font-size: 0.64rem; padding: 5px 7px; min-width: 40px; }
+  #search-input { width: 130px; }
+
+  /* Single column content */
+  .content-grid { grid-template-columns: 1fr; }
+
+  /* Right column: 2-col grid */
+  .col-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .col-right .stats-card,
+  .col-right .fingertrick-card { grid-column: 1 / -1; }
+
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Cube can use more space */
+  #cube-container { max-height: none; }
+
+  /* Move chips larger for touch */
+  .move-chip { font-size: 0.88rem; padding: 6px 12px; }
+
+  /* Timer more compact */
+  .timer-display { font-size: 1.9rem; }
+}
+
+/* ── Phone portrait (≤480px) ────────────────────────────────── */
+@media (max-width: 480px) {
+  :root { --header-h: 48px; }
+
+  #main { padding: 10px 12px 24px; }
+
+  /* Tighter header */
+  .srs-badge    { display: none; }
+  #search-input { width: 106px; font-size: 0.76rem; }
+  .mode-tab     { font-size: 0.60rem; padding: 4px 6px; min-width: 36px; }
+  .logo-pro     { display: none; }
+
+  /* Nav row: grid layout for thumb reach */
+  .nav-row  { flex-direction: column; align-items: stretch; }
+  .nav-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 5px;
+  }
+  .nav-btns .btn-nav          { justify-content: center; }
+  .nav-btns .btn-accent,
+  .nav-btns .btn-purple       { grid-column: span 2; justify-content: center; }
+
+  /* Single column right col */
+  .col-right { grid-template-columns: 1fr; }
+
+  /* Compact stats: 2-col */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .stat-val   { font-size: 1.1rem; }
+
+  /* Controls */
+  .controls-row { gap: 4px; }
+  .btn          { font-size: 0.76rem; padding: 8px 10px; min-height: 40px; }
+  .btn-play     { padding: 9px 13px; min-width: 82px; }
+
+  /* Drill stats compact */
+  .drill-stats-row      { grid-template-columns: repeat(4, 1fr); }
+  .drill-stat span      { font-size: 0.96rem; }
+
+  /* Fingertrick compact */
+  .ft-text strong { font-size: 0.68rem; }
+  .ft-text small  { font-size: 0.60rem; }
+
+  /* Timer */
+  .timer-display { font-size: 1.7rem; }
+  .timer-stats   { font-size: 0.66rem; }
+
+  /* Alg title */
+  .alg-title { font-size: 1.05rem; }
+
+  /* Focus mode */
+  .focus-move { font-size: 2.6rem; }
+
+  /* Move chips: wider, tappable */
+  .move-chip { min-width: 38px; text-align: center; justify-content: center; }
+
+  /* Alg moves: scrollable when dense */
+  .alg-moves { max-height: 140px; overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* ── Very small phones (≤360px) ─────────────────────────────── */
+@media (max-width: 360px) {
+  .mode-tab     { font-size: 0.56rem; padding: 4px 4px; min-width: 32px; }
+  #search-input { width: 88px; }
+  .alg-title    { font-size: 0.95rem; }
+  .btn          { font-size: 0.72rem; padding: 7px 8px; }
+  .stats-grid   { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Safe areas: iPhone notch + home bar ─────────────────────── */
+@supports (padding: max(0px)) {
+  #header {
+    padding-left:  max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  #main {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  #sidebar {
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
+  #toast {
+    bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  }
+  .focus-overlay {
+    padding-top:    env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left:   env(safe-area-inset-left);
+    padding-right:  env(safe-area-inset-right);
+  }
+}
+
+/* ── Touch device: larger tap targets ───────────────────────── */
+@media (hover: none) {
+  .btn        { min-height: 42px; }
+  .icon-btn   { width: 42px; height: 42px; }
+  .speed-btn  { min-height: 34px; min-width: 46px; }
+  .move-chip  { min-height: 36px; }
+  .cat-tab    { min-height: 42px; }
+  .quick-filter-btn { min-height: 32px; }
+  .alg-item   { padding: 11px 12px; }
+  /* Disable hover animation on touch - avoid sticky hover states */
+  .btn:hover        { transform: none; }
+  .move-chip:hover  { border-color: var(--border); color: var(--text-code); }
+}
+
+/* ── Landscape phone ─────────────────────────────────────────── */
+@media (max-width: 768px) and (orientation: landscape) {
+  .content-grid { grid-template-columns: 1fr 1fr; }
+  .col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #cube-container { max-height: calc(100dvh - 160px); }
+  #main           { padding-bottom: 12px; }
+
+  /* In landscape, stats can be smaller */
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Quick filter sticky on small screens ───────────────────── */
+@media (max-width: 720px) {
+  .quick-filter {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 6px 0;
+    background: linear-gradient(180deg, rgba(9,15,31,.98) 75%, rgba(9,15,31,0));
+  }
+}
+
+/* ── Desktop sidebar always visible ────────────────────────── */
+@media (min-width: 769px) {
+  #sidebar-overlay { display: none !important; }
+}
+
+/* ── Focus mode responsive ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .focus-content { padding: 12px; gap: 14px; }
+  #focus-cube-container { max-width: 100%; }
+}
+
+/* ── Prevent iOS rubber-band and zoom issues ────────────────── */
+@media (pointer: coarse) {
+  /* Prevent user zoom on double-tap for form elements */
+  input, select, textarea { font-size: 16px !important; }
+}
